@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For My Love ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: black;
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* Pages */
+.page {
+  display: none;
+  padding: 60px 20px;
+}
+
+.active {
+  display: block;
+  animation: fadeIn 1.5s;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+/* Glow Title */
+h1, h2, h3 {
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px red; }
+  to { text-shadow: 0 0 25px pink; }
+}
+
+/* Button */
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 12px;
+  background: red;
+  color: white;
+  cursor: pointer;
+  animation: pulse 1.5s infinite;
+}
+
+button:hover {
+  background: pink;
+  color: black;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* Image hover */
+img {
+  width: 220px;
+  margin: 10px;
+  border-radius: 15px;
+  transition: 0.4s;
+}
+
+img:hover {
+  transform: scale(1.2);
+}
+
+/* Hearts */
+.heart {
+  position: fixed;
+  bottom: -10px;
+  color: red;
+  animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+  0% {transform: translateY(0); opacity: 1;}
+  100% {transform: translateY(-800px); opacity: 0;}
+}
+
+/* Stars */
+.star {
+  position: fixed;
+  color: white;
+  animation: sparkle 3s linear infinite;
+}
+
+@keyframes sparkle {
+  0% {opacity: 0;}
+  50% {opacity: 1;}
+  100% {opacity: 0;}
+}
+
+/* Name animation */
+.name {
+  font-size: 30px;
+  color: pink;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="bgMusic">
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <h1 class="name">For My Swetha 💖</h1>
+  <p>I made this only for you ❤️</p>
+  <button onclick="startLove()">Tap to enter</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <h2>Our Memories 💕</h2>
+
+  <img src="photo1.jpg">
+  <img src="photo2.jpg">
+
+  <p>Every moment with you is my favorite ❤️</p>
+
+  <br><br>
+  <button onclick="nextPage(3)">Next ❤️</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <h2>Happy Birthday My Love 🎂</h2>
+
+  <p id="typing"></p>
+
+  <br><br>
+  <button onclick="showLove()">Click Me ❤️</button>
+</div>
+
+<script>
+
+// FIRST POPUP
+window.onload = function() {
+  alert("Hey My Love 💖 Open this with full heart ❤️");
+}
+
+// MUSIC + PAGE
+function startLove() {
+  document.getElementById("bgMusic").play();
+  document.getElementById("page1").classList.remove("active");
+  document.getElementById("page2").classList.add("active");
+}
+
+function nextPage(pageNumber) {
+  let pages = document.querySelectorAll(".page");
+  pages.forEach(p => p.classList.remove("active"));
+  document.getElementById("page" + pageNumber).classList.add("active");
+}
+
+// TYPING
+let text = `Iniku un birthday… aana enakku dhaan romba special day 🤭, en life la romba mukkiyamaana ponnu porandha naal dhaan iniku.
+
+Unoda ovvoru vaarthaiyum, sirippum, chinna chinna care-um… ellam enakku romba precious 💋. Nee kooda pesinaalum, summa irundhaalum… enaku oru peace feel aagum 🫂
+
+Nee eppovum ippadiye happy-aa, confident-aa irukkanum. Un smile eppovum marakkama irukkanum 😌. Nee deserve panra ellaa nalladhum life la kandippa varum… naanum athula oru part aa irukkanum nu aasai.
+
+Naan irukken 😚 – un sandhoshathula un kooda sirikka, kastam vandha atha share panna… unakku support aa nikka.
+
+Naan unakku promise panren 🩷🫳🏻 – naan eppovum un kooda iruppen, unakku best aa irukka try pannitu dhaan iruppen.
+
+Innum oru vishayam… nee en life la vandhadhu dhaan enakku biggest gift 🎁. Daily naan un kitta pesuradhu, un sirippu paakuradhu – idhu ellam enakku romba periya happiness.
+
+I love you more than words can explain. Happy Birthday once again, my forever! 🩶✨`;
+
+let i = 0;
+
+function typeEffect() {
+  if (i < text.length) {
+    document.getElementById("typing").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeEffect, 30);
+  }
+}
+
+document.querySelector("button[onclick='nextPage(3)']").addEventListener("click", () => {
+  setTimeout(typeEffect, 500);
+});
+
+// HEARTS
+setInterval(() => {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}, 400);
+
+// STARS
+setInterval(() => {
+  let star = document.createElement("div");
+  star.className = "star";
+  star.innerHTML = "✨";
+  star.style.left = Math.random() * 100 + "vw";
+  star.style.top = Math.random() * 100 + "vh";
+  document.body.appendChild(star);
+  setTimeout(() => star.remove(), 3000);
+}, 500);
+
+// FINAL LOVE POPUP
+function showLove() {
+  alert("I Love You Forever ❤️🥺");
+}
+
+</script>
+
+</body>
+</html>
